@@ -8,7 +8,7 @@ hostname R-HQ
 !
 !
 !
-enable secret <SECRET>
+enable secret 5 $1$mERr$kIaRYKzyfo/t9/m6Qa5JA1
 !
 !
 !
@@ -20,7 +20,7 @@ no ipv6 cef
 !
 !
 !
-username admin secret <SECRET>
+username admin secret 5 $1$mERr$kIaRYKzyfo/t9/m6Qa5JA1
 !
 !
 license udi pid CISCO2911/K9 sn FTX15248KR2-
@@ -33,7 +33,7 @@ crypto isakmp policy 10
  authentication pre-share
  group 5
 !
-crypto isakmp key <PSK> address 198.51.100.2
+crypto isakmp key LabKey123 address 198.51.100.2
 !
 !
 !
@@ -83,11 +83,6 @@ interface GigabitEthernet0/2
 interface Vlan1
  no ip address
  shutdown
-!
-interface Vlan10
- mac-address 0060.3eca.1901
- no ip address
- ip access-group USERS-IN in
 !
 router ospf 1
  router-id 1.1.1.1

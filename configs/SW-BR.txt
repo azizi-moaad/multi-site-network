@@ -6,19 +6,17 @@ service password-encryption
 !
 hostname SW-BR
 !
-enable secret <SECRET>
+enable secret 5 $1$mERr$kIaRYKzyfo/t9/m6Qa5JA1
 !
 !
 !
 ip ssh version 2
 ip domain-name corp.local
 !
-username admin secret <SECRET>
+username admin secret 5 $1$mERr$kIaRYKzyfo/t9/m6Qa5JA1
 !
 !
-ip dhcp snooping vlan 10,30
 no ip dhcp snooping information option
-ip dhcp snooping
 !
 spanning-tree mode pvst
 spanning-tree extend system-id
@@ -35,18 +33,10 @@ interface FastEthernet0/1
  spanning-tree bpduguard enable
 !
 interface FastEthernet0/2
- switchport port-security maximum 2
- switchport port-security mac-address sticky 
- switchport port-security violation restrict 
- spanning-tree portfast
- spanning-tree bpduguard enable
+ shutdown
 !
 interface FastEthernet0/3
- switchport port-security maximum 2
- switchport port-security mac-address sticky 
- switchport port-security violation restrict 
- spanning-tree portfast
- spanning-tree bpduguard enable
+ shutdown
 !
 interface FastEthernet0/4
  shutdown
@@ -67,7 +57,7 @@ interface FastEthernet0/9
  shutdown
 !
 interface FastEthernet0/10
- ip dhcp snooping trust
+ shutdown
 !
 interface FastEthernet0/11
  shutdown
@@ -114,7 +104,6 @@ interface FastEthernet0/24
 interface GigabitEthernet0/1
  switchport trunk native vlan 999
  switchport trunk allowed vlan 10,99
- ip dhcp snooping trust
  switchport mode trunk
 !
 interface GigabitEthernet0/2
