@@ -6,14 +6,14 @@ service password-encryption
 !
 hostname SW-BR
 !
-enable secret 5 $1$mERr$kIaRYKzyfo/t9/m6Qa5JA1
+enable secret <SECRET>
 !
 !
 !
 ip ssh version 2
 ip domain-name corp.local
 !
-username admin secret 5 $1$mERr$kIaRYKzyfo/t9/m6Qa5JA1
+username admin secret <SECRET>
 !
 !
 no ip dhcp snooping information option
