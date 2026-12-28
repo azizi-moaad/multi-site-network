@@ -75,6 +75,7 @@ interface GigabitEthernet0/0.10
  encapsulation dot1Q 10
  ip address 10.2.10.1 255.255.255.0
  ip nat inside
+ ip access-group USERS-IN in
 !
 interface GigabitEthernet0/0.99
  encapsulation dot1Q 99
@@ -129,6 +130,13 @@ ip access-list extended EDGE-IN
  deny ip any any
 ip access-list standard MGMT
  permit 10.1.30.0 0.0.0.255
+ip access-list extended USERS-IN
+ permit icmp 10.2.10.0 0.0.0.255 any echo-reply
+ permit tcp 10.2.10.0 0.0.0.255 any established
+ deny ip 10.2.10.0 0.0.0.255 10.1.30.0 0.0.0.255
+ deny ip 10.2.10.0 0.0.0.255 10.1.99.0 0.0.0.255
+ deny ip 10.2.10.0 0.0.0.255 10.2.99.0 0.0.0.255
+ permit ip any any
 !
 !
 !
